@@ -686,11 +686,6 @@ require('lazy').setup({
         filter = 'octagon',
       }
       vim.cmd.colorscheme 'monokai-pro'
-
-      -- Set neo-tree transparency after colorscheme loads
-      vim.api.nvim_set_hl(0, 'NeoTreeNormal', { bg = 'none' })
-      vim.api.nvim_set_hl(0, 'NeoTreeNormalNC', { bg = 'none' })
-      vim.api.nvim_set_hl(0, 'NeoTreeEndOfBuffer', { bg = 'none' })
     end,
   },
 
@@ -773,7 +768,9 @@ require('lazy').setup({
   -- require 'kickstart.plugins.indent_line',
   -- require 'kickstart.plugins.lint',
   -- require 'kickstart.plugins.autopairs',
-  require 'plugins.neo-tree', -- require 'kickstart.plugins.gitsigns', -- adds gitsigns recommend keymaps
+  require 'plugins.mini-files',
+  require 'plugins.lazygit',
+  require 'kickstart.plugins.gitsigns', -- adds gitsigns recommend keymaps
 
   -- NOTE: The import below can automatically add your own plugins, configuration, etc from `lua/custom/plugins/*.lua`
   --    This is the easiest way to modularize your config.
@@ -806,6 +803,21 @@ require('lazy').setup({
     },
   },
 })
+
+-- [[ Configure ty language server ]]
+-- ty is a fast Python type checker and language server by Astral
+-- Install: uv tool install ty@latest
+-- See: https://astral.sh/blog/ty
+vim.lsp.config('ty', {
+  settings = {
+    ty = {
+      -- ty language server settings go here
+    },
+  },
+})
+
+-- Enable the ty language server
+vim.lsp.enable 'ty'
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
