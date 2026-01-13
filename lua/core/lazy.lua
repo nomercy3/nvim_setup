@@ -12,3 +12,23 @@ end
 ---@type vim.Option
 local rtp = vim.opt.rtp
 rtp:prepend(lazypath)
+
+require('lazy').setup {
+  spec = {
+    { import = 'plugins' },
+    -- Uncomment the line below to enable all kickstart plugins:
+    -- { import = 'kickstart.plugins' },
+    --
+    -- Or import individual kickstart plugins:
+    { import = 'kickstart.plugins.autopairs' },
+    { import = 'kickstart.plugins.debug' },
+    { import = 'kickstart.plugins.indent_line' },
+    { import = 'kickstart.plugins.lint' },
+    { import = 'kickstart.plugins.gitsigns' }, -- Enhanced gitsigns with keymaps
+  },
+
+  checker = {
+    enabled = true,
+    notify = false,
+  },
+}
