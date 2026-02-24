@@ -6,7 +6,15 @@ return {
   version = false,
   config = function()
     require('mini.files').setup {
-      -- customization
+      windows = {
+        preview = true,
+        width_focus = 30,
+        width_nofocus = 15,
+        width_preview = 50,
+      },
+      options = {
+        permanent_delete = false,
+      },
     }
 
     -- Create keymap to toggle mini.files

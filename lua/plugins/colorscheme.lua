@@ -1,17 +1,37 @@
--- [[ Colorscheme ]]
--- You can easily change to a different colorscheme.
--- Change the name of the colorscheme plugin below, and then
--- change the command in the config to whatever the name of that colorscheme is.
---
--- If you want to see what colorschemes are already installed, you can use `:Telescope colorscheme`.
+-- [[ Colorschemes ]]
+-- Multiple colorschemes managed by themery.nvim
 return {
-  'loctvl842/monokai-pro.nvim',
-  priority = 1000,
-  config = function()
-    require('monokai-pro').setup {
-      transparent_background = true,
-      filter = 'octagon',
-    }
-    vim.cmd.colorscheme 'monokai-pro'
-  end,
+  -- koda.nvim - A minimalist Neovim theme
+  -- https://github.com/oskarnurm/koda.nvim
+  {
+    'oskarnurm/koda.nvim',
+    lazy = false,
+    priority = 1000,
+    config = function()
+      require('koda').setup {
+        transparent = true,
+      }
+    end,
+  },
+
+  -- yugen.nvim
+  -- https://github.com/bettervim/yugen.nvim
+  {
+    'bettervim/yugen.nvim',
+    lazy = false,
+    priority = 1000,
+  },
+
+  -- oasis.nvim - Dual-mode colorscheme with multiple variants
+  -- https://github.com/uhs-robert/oasis.nvim
+  {
+    'uhs-robert/oasis.nvim',
+    lazy = false,
+    priority = 1000,
+    config = function()
+      require('oasis').setup {
+        transparency = false,
+      }
+    end,
+  },
 }
