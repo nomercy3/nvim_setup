@@ -5,8 +5,13 @@ return {
     event = { 'BufReadPre', 'BufNewFile' },
     config = function()
       local lint = require 'lint'
+      local markdown_linters = {}
+      if vim.fn.executable 'markdownlint' == 1 then
+        markdown_linters = { 'markdownlint' }
+      end
+
       lint.linters_by_ft = {
-        markdown = { 'markdownlint' },
+        markdown = markdown_linters,
       }
 
       -- To allow other plugins to add linters to require('lint').linters_by_ft,

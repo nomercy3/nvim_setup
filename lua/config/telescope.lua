@@ -23,11 +23,15 @@ require('telescope').setup {
   -- You can put your default mappings / updates / etc. in here
   --  All the info you're looking for is in `:help telescope.setup()`
   --
-  -- defaults = {
-  --   mappings = {
-  --     i = { ['<c-enter>'] = 'to_fuzzy_refine' },
-  --   },
-  -- },
+  defaults = {
+    -- Neovim 0.12.2 has a bug in its built-in treesitter runtime that causes
+    -- errors in the Telescope previewer; use regex highlighting there instead
+    preview = { treesitter = false },
+    path_display = { 'filename_first', truncate = 3 },
+    -- mappings = {
+    --   i = { ['<c-enter>'] = 'to_fuzzy_refine' },
+    -- },
+  },
   -- pickers = {}
   extensions = {
     ['ui-select'] = {

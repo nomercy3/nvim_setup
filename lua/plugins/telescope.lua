@@ -23,6 +23,15 @@ return {
     { 'nvim-tree/nvim-web-devicons', enabled = vim.g.have_nerd_font },
   },
   config = function()
+    vim.F = vim.F or {}
+    vim.F.if_nil = vim.F.if_nil or function(value, default)
+      if value == nil then
+        return default
+      end
+      return value
+    end
+
+    vim.nonnil = vim.nonnil or vim.F.if_nil
     require 'config.telescope'
   end,
 }

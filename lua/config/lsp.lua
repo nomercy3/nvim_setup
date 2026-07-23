@@ -179,18 +179,13 @@ local capabilities = require('blink.cmp').get_lsp_capabilities()
 local servers = {
   -- clangd = {},
   -- gopls = {},
-  -- pyright = {},
 
   -- ty is a fast Python type checker and language server by Astral
   -- Install: uv tool install ty@latest
   -- See: https://astral.sh/blog/ty
   ty = {
-    -- You can add ty-specific settings here if needed
-    -- settings = {
-    --   ty = {
-    --     -- ty language server settings go here
-    --   },
-    -- },
+    cmd = { 'ty', 'server' },
+    filetypes = { 'python' },
   },
 
   rust_analyzer = {},
